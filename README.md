@@ -9,6 +9,7 @@ reviews, mock interviews, and mentorship).
 
 - [Vite](https://vite.dev) + React 19
 - Tailwind CSS v4 (via `@tailwindcss/vite`)
+- three.js + @react-three/fiber (3D network globe in the hero, lazy-loaded)
 - lucide-react icons
 - Fonts: Bricolage Grotesque (display), Figtree (body), IBM Plex Mono (code/labels)
 

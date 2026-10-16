@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import Reveal from './Reveal.jsx'
+import TiltCard from './TiltCard.jsx'
 
 const tracks = [
   {
@@ -38,6 +39,22 @@ const tracks = [
     path: 'SQL + Python → Spark → DP-203 / Fabric',
     text: 'SQL and Python foundations, then Spark, Databricks, and Microsoft Fabric pipelines.',
   },
+]
+
+const certs = [
+  'AZ-900',
+  'AZ-104',
+  'AZ-305',
+  'AZ-700',
+  'DP-203',
+  'DP-600',
+  'CLF-C02',
+  'SAA-C03',
+  'SAP-C02',
+  'DEA-C01',
+  'CCNA',
+  'Databricks DE',
+  'Terraform Associate',
 ]
 
 const services = [
@@ -95,19 +112,37 @@ export default function Academy() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {tracks.map((t, i) => (
             <Reveal key={t.title} delay={i * 100} className="h-full">
-              <article className="panel flex h-full gap-5 p-6 transition hover:border-sand-400/40">
-                <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand-400/10 text-sand-300">
-                  <t.icon size={22} />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-display text-lg font-semibold text-fog-100">{t.title}</h3>
-                  <p className="mt-1 font-mono text-xs text-sand-300">{t.path}</p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-fog-500">{t.text}</p>
-                </div>
-              </article>
+              <TiltCard glow="sand" className="h-full">
+                <article className="panel flex h-full gap-5 p-6 transition hover:border-sand-400/40">
+                  <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand-400/10 text-sand-300">
+                    <t.icon size={22} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg font-semibold text-fog-100">{t.title}</h3>
+                    <p className="mt-1 font-mono text-xs text-sand-300">{t.path}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-fog-500">{t.text}</p>
+                  </div>
+                </article>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-10">
+          <div className="panel p-7">
+            <p className="eyebrow text-sand-400">Certifications we hold — and teach toward</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {certs.map((c) => (
+                <span
+                  key={c}
+                  className="rounded-full border border-sand-400/25 bg-sand-400/5 px-3.5 py-1.5 font-mono text-xs text-sand-300"
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Reveal>
 
         <Reveal className="mt-16">
           <h3 className="font-display text-xl font-semibold text-fog-100">
@@ -129,14 +164,14 @@ export default function Academy() {
         </div>
 
         <Reveal className="mt-14">
-          <div className="panel flex flex-col items-start justify-between gap-6 border-sand-400/20 p-8 sm:flex-row sm:items-center">
+          <div className="panel border-glow flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-display text-xl font-semibold text-fog-100">Not sure where to start?</h3>
               <p className="mt-1.5 text-sm text-fog-500">
                 Book a free 20-minute intro call and leave with a concrete plan — track, timeline, and first step.
               </p>
             </div>
-            <a href="#contact" className="btn-primary shrink-0 !bg-sand-400 hover:!bg-sand-300">
+            <a href="#contact" className="btn-primary shrink-0 !bg-sand-400 !shadow-sand-400/25 hover:!bg-sand-300">
               Book a free intro call <ArrowRight size={16} />
             </a>
           </div>

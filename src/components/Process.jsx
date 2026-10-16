@@ -25,7 +25,7 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="scroll-mt-24 border-y border-fog-100/5 bg-harbor-950/50 py-20 sm:py-28">
+    <section id="process" className="scroll-mt-24 py-20 sm:py-28">
       <div className="shell">
         <Reveal>
           <p className="eyebrow mb-4 text-tide-400">How we work</p>

@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react'
 
 const links = [
   { href: '#services', label: 'Services' },
-  { href: '#process', label: 'How we work' },
+  { href: '#expertise', label: 'Expertise' },
   { href: '#academy', label: 'Academy' },
   { href: '#about', label: 'About' },
 ]

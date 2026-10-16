@@ -1,5 +1,6 @@
 import { Cloud, Database, Network, Check } from 'lucide-react'
 import Reveal from './Reveal.jsx'
+import TiltCard from './TiltCard.jsx'
 
 const services = [
   {
@@ -58,21 +59,23 @@ export default function Services() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 120} className="h-full">
-              <article className="panel group flex h-full flex-col p-7 transition hover:border-tide-400/40">
-                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tide-400/10 text-tide-300">
-                  <s.icon size={22} />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-fog-100">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-fog-500">{s.blurb}</p>
-                <ul className="mt-6 space-y-2.5 border-t border-fog-100/10 pt-5">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-sm text-fog-300">
-                      <Check size={15} className="mt-0.5 shrink-0 text-tide-400" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              <TiltCard className="h-full">
+                <article className="panel group flex h-full flex-col p-7 transition hover:border-tide-400/40">
+                  <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tide-400/10 text-tide-300">
+                    <s.icon size={22} />
+                  </div>
+                  <h3 className="font-display text-xl font-semibold text-fog-100">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-fog-500">{s.blurb}</p>
+                  <ul className="mt-6 space-y-2.5 border-t border-fog-100/10 pt-5">
+                    {s.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2.5 text-sm text-fog-300">
+                        <Check size={15} className="mt-0.5 shrink-0 text-tide-400" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
