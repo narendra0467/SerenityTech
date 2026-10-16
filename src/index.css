@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Layout concept: deep-harbor night palette, asymmetric left-anchored sections,
+   cool teal = consulting, warm sand = Academy. */
+@theme {
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-harbor-950: #070e1b;
+  --color-harbor-900: #0b1626;
+  --color-harbor-800: #101d31;
+  --color-harbor-700: #17263d;
+
+  --color-fog-100: #e9f0f6;
+  --color-fog-300: #c2d1de;
+  --color-fog-500: #8fa5ba;
+
+  --color-tide-300: #7cf0dd;
+  --color-tide-400: #45d6c0;
+  --color-tide-500: #22b8a2;
+
+  --color-sand-300: #ecd3a4;
+  --color-sand-400: #e9c98f;
+
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 32s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(5%, 6%, 0) scale(1.15);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-harbor-900);
+  color: var(--color-fog-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-tide-400) 35%, transparent);
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.3em];
+  }
+
+  .panel {
+    @apply rounded-2xl border border-fog-100/10 bg-harbor-800/60;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-tide-400 px-6 py-3 text-sm font-semibold text-harbor-950 transition hover:bg-tide-300;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-fog-100/20 px-6 py-3 text-sm font-semibold text-fog-100 transition hover:border-tide-400/60 hover:text-tide-300;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(143 165 186 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(143 165 186 / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, black 35%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
