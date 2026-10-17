@@ -3,6 +3,7 @@ import TechMarquee from '../components/TechMarquee.jsx'
 import Services from '../components/Services.jsx'
 import Expertise from '../components/Expertise.jsx'
 import CaseStudies from '../components/CaseStudies.jsx'
+import CostOptimization from '../components/CostOptimization.jsx'
 import Process from '../components/Process.jsx'
 import Engagement from '../components/Engagement.jsx'
 import Offers from '../components/Offers.jsx'
@@ -49,6 +50,7 @@ export default function Home() {
       <Services />
       <Expertise />
       <CaseStudies />
+      <CostOptimization />
       <Process />
       <Engagement />
       <Offers />

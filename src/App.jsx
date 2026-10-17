@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BrowserRouter, MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import ScrollProgress from './components/ScrollProgress.jsx'
 import Home from './pages/Home.jsx'
 import AcademyPage from './pages/AcademyPage.jsx'
 import InsightsPage from './pages/InsightsPage.jsx'
@@ -33,6 +34,7 @@ export default function App() {
     <Router>
       <ScrollManager />
       <div id="top" className="relative overflow-x-clip">
+        <ScrollProgress />
         <Navbar />
         <main>
           <Routes>

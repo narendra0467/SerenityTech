@@ -5,7 +5,7 @@ import TiltCard from './TiltCard.jsx'
 
 const tracks = [
   { icon: Cloud, title: 'Azure Cloud Engineer', path: 'AZ-900 → AZ-104 → AZ-305' },
-  { icon: Server, title: 'AWS Cloud Engineer', path: 'CLF-C02 → SAA-C03 → SAP / DEA' },
+  { icon: Server, title: 'AWS Cloud Engineer', path: 'CLF-C02 → SAA-C03 → ANS-C01' },
   { icon: Network, title: 'Network Engineer', path: 'Fundamentals → CCNA → AZ-700' },
   { icon: Database, title: 'Data Engineer', path: 'SQL + Python → Spark → DP-700 / Fabric' },
 ]

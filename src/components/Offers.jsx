@@ -37,6 +37,17 @@ const offers = [
       'Modernization plan with effort estimates',
     ],
   },
+  {
+    title: 'Cloud Cost Health Check',
+    duration: '1 week',
+    text: 'For anyone whose bill keeps creeping and nobody can say exactly why.',
+    deliverables: [
+      'Idle & orphaned resource inventory, priced per month',
+      'Security & licensing plan review — Defender for Cloud included',
+      'Auto-shutdown schedule design for non-production',
+      'Savings roadmap: same-week wins vs structural fixes',
+    ],
+  },
 ]
 
 export default function Offers() {
@@ -53,7 +64,7 @@ export default function Offers() {
             with a deliverable you keep, whoever you hire next.
           </p>
         </Reveal>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {offers.map((o, i) => (
             <Reveal key={o.title} delay={i * 120} className="h-full">
               <TiltCard className="h-full">

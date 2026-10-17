@@ -1,9 +1,27 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, GraduationCap } from 'lucide-react'
 import CountUp from './CountUp.jsx'
 
 const NetworkGlobe = lazy(() => import('./three/NetworkGlobe.jsx'))
+
+const ROTATING = ['cloud.', 'data.', 'network.', 'cloud bill.']
+
+function RotatingWord() {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    const id = setInterval(() => setI((v) => (v + 1) % ROTATING.length), 2600)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <span
+      key={i}
+      className="word-in inline-block bg-gradient-to-r from-tide-300 to-tide-500 bg-clip-text text-transparent"
+    >
+      {ROTATING[i]}
+    </span>
+  )
+}
 
 const stats = [
   { value: <CountUp to={10} suffix="+ yrs" />, label: 'experience per engineer, not per team' },
@@ -33,12 +51,11 @@ export default function Hero() {
       <div className="shell relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <p className="eyebrow mb-5 text-tide-400">Canadian cloud &amp; data consultancy</p>
-          <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl xl:text-7xl">
-            We bring{' '}
-            <span className="bg-gradient-to-r from-tide-300 to-tide-500 bg-clip-text text-transparent">
-              serenity
-            </span>{' '}
-            to cloud and data.
+          <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
+            We bring serenity
+            <span className="block">
+              to your <RotatingWord />
+            </span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-fog-300">
             SerenityTech is a team of senior engineers — each with 10+ years in networking, Azure, AWS,

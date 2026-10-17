@@ -31,7 +31,7 @@ const domains = [
     icon: Gauge,
     title: 'Governance & FinOps',
     text: 'Guardrails and cost control that stick after we leave — not a one-time cleanup.',
-    chips: ['Azure Policy', 'Cloud Adoption Framework', 'Well-Architected', 'Cost optimization', 'Tagging standards', 'Budgets & alerts'],
+    chips: ['Azure Policy', 'Well-Architected', 'Defender plan reviews', 'Idle resource cleanup', 'Auto-shutdown schedules', 'Tagging & budgets'],
   },
   {
     icon: Layers,

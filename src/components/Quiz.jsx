@@ -41,7 +41,7 @@ const RESULTS = {
   },
   aws: {
     title: 'AWS Cloud Engineer',
-    path: 'CLF-C02 → SAA-C03 → SAP / DEA',
+    path: 'CLF-C02 → SAA-C03 → ANS-C01',
     why: 'You lean AWS, and the Solutions Architect path is still one of the strongest openers in cloud hiring.',
     anchor: '#track-aws',
   },

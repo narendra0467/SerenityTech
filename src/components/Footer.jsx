@@ -8,6 +8,7 @@ const columns = [
       { to: '/#services', label: 'Cloud consulting' },
       { to: '/#services', label: 'Data engineering' },
       { to: '/#services', label: 'Networking & infrastructure' },
+      { to: '/#cost', label: 'Cost optimization' },
       { to: '/#offers', label: 'Fixed-scope starters' },
     ],
   },

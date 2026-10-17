@@ -23,6 +23,38 @@ import Quiz from '../components/Quiz.jsx'
 import Faq from '../components/Faq.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 
+const CERT_LINKS = {
+  'AZ-900': 'https://learn.microsoft.com/credentials/certifications/azure-fundamentals/',
+  'AZ-104': 'https://learn.microsoft.com/credentials/certifications/azure-administrator/',
+  'AZ-305': 'https://learn.microsoft.com/credentials/certifications/azure-solutions-architect/',
+  'AZ-700': 'https://learn.microsoft.com/credentials/certifications/azure-network-engineer-associate/',
+  'DP-700': 'https://learn.microsoft.com/credentials/certifications/fabric-data-engineer-associate/',
+  'DP-600': 'https://learn.microsoft.com/credentials/certifications/fabric-analytics-engineer-associate/',
+  'CLF-C02': 'https://aws.amazon.com/certification/certified-cloud-practitioner/',
+  'SAA-C03': 'https://aws.amazon.com/certification/certified-solutions-architect-associate/',
+  'ANS-C01': 'https://aws.amazon.com/certification/certified-advanced-networking-specialty/',
+  CCNA: 'https://www.cisco.com/site/us/en/learn/training-certifications/certifications/associate/ccna.html',
+  'Databricks DE': 'https://www.databricks.com/learn/certification/data-engineer-associate',
+  'Terraform Associate': 'https://developer.hashicorp.com/certifications/infrastructure-automation',
+}
+
+function CertChip({ code, className = '' }) {
+  const href = CERT_LINKS[code]
+  const base = `rounded-full border border-sand-400/25 bg-sand-400/5 font-mono text-xs text-sand-300 ${className}`
+  if (!href) return <span className={base}>{code}</span>
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${base} transition hover:border-sand-300/60 hover:bg-sand-400/15 hover:text-sand-200`}
+      title={`Official ${code} certification page`}
+    >
+      {code} ↗
+    </a>
+  )
+}
+
 const facts = ['Live + recorded sessions', 'Labs in real cloud accounts', 'Small cohorts', 'Career support included']
 
 const steps = [
@@ -74,8 +106,8 @@ const tracks = [
     title: 'AWS Cloud Engineer',
     duration: '12 weeks',
     format: 'Live online · evenings & weekends',
-    certs: ['CLF-C02', 'SAA-C03', 'SAP / DEA (optional)'],
-    roles: 'Cloud engineer · AWS solutions architect (associate level)',
+    certs: ['CLF-C02', 'SAA-C03', 'ANS-C01'],
+    roles: 'Cloud engineer · AWS solutions architect · cloud network engineer',
     modules: [
       'AWS fundamentals, accounts & IAM',
       'VPC networking from scratch',
@@ -83,6 +115,7 @@ const tracks = [
       'Databases & serverless: RDS, DynamoDB, Lambda',
       'High availability, scaling & load balancing',
       'Security, monitoring & cost controls',
+      'Advanced networking: Transit Gateway & Direct Connect (ANS-C01)',
       'Infrastructure as Code with Terraform',
       'Capstone: a three-tier architecture, built live',
     ],
@@ -169,8 +202,7 @@ const certs = [
   'DP-600',
   'CLF-C02',
   'SAA-C03',
-  'SAP-C02',
-  'DEA-C01',
+  'ANS-C01',
   'CCNA',
   'Databricks DE',
   'Terraform Associate',
@@ -315,12 +347,7 @@ export default function AcademyPage() {
                   <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-fog-100/10 pt-5">
                     <span className="font-mono text-xs uppercase tracking-widest text-fog-500">Certs:</span>
                     {t.certs.map((c) => (
-                      <span
-                        key={c}
-                        className="rounded-full border border-sand-400/25 bg-sand-400/5 px-3 py-1 font-mono text-xs text-sand-300"
-                      >
-                        {c}
-                      </span>
+                      <CertChip key={c} code={c} className="px-3 py-1" />
                     ))}
                   </div>
                 </article>
@@ -359,14 +386,13 @@ export default function AcademyPage() {
               <p className="eyebrow text-sand-400">Certifications we hold — and teach toward</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {certs.map((c) => (
-                  <span
-                    key={c}
-                    className="rounded-full border border-sand-400/25 bg-sand-400/5 px-3.5 py-1.5 font-mono text-xs text-sand-300"
-                  >
-                    {c}
-                  </span>
+                  <CertChip key={c} code={c} className="px-3.5 py-1.5" />
                 ))}
               </div>
+              <p className="mt-4 text-xs text-fog-500">
+                Each badge links to the official certification page, so you can verify exam content and
+                pricing at the source.
+              </p>
             </div>
           </Reveal>
         </div>

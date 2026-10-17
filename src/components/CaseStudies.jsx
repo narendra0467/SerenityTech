@@ -5,16 +5,16 @@ import TiltCard from './TiltCard.jsx'
    engagement facts before launch. */
 const cases = [
   {
-    industry: 'National retailer',
+    industry: 'Kids streaming platform',
     discipline: 'Data engineering',
     challenge:
-      'Nightly ETL took 9+ hours, failed most weeks, and analysts started every morning waiting on stale data.',
+      'Viewership analytics ran a day behind, so ad targeting and content decisions were always reacting to yesterday.',
     solution:
-      'Rebuilt ingestion on Databricks with incremental loads, data-quality gates, and alerting — orchestrated end to end as code.',
+      'Built hundreds of low-latency pipelines analyzing viewership in near-real-time — by title, market, and time slot — feeding ad targeting directly.',
     metrics: [
-      { value: '9h → 40min', label: 'nightly runtime' },
-      { value: '0', label: 'failed loads in 6 months' },
-      { value: '3×', label: 'faster morning reporting' },
+      { value: '100s', label: 'of pipelines in production' },
+      { value: 'day → min', label: 'viewership insight latency' },
+      { value: 'Ad revenue ↑', label: 'via market-level targeting' },
     ],
   },
   {

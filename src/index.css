@@ -53,6 +53,19 @@
   }
 }
 
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -160,6 +173,10 @@ body::after {
   }
   .marquee-track:hover {
     animation-play-state: paused;
+  }
+
+  .word-in {
+    animation: word-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
   }
 }
 
