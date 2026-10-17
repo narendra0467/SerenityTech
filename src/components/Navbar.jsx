@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 const links = [
-  { href: '#services', label: 'Services' },
-  { href: '#expertise', label: 'Expertise' },
-  { href: '#academy', label: 'Academy' },
-  { href: '#about', label: 'About' },
+  { to: '/#services', label: 'Services' },
+  { to: '/#expertise', label: 'Expertise' },
+  { to: '/academy', label: 'Academy', page: true },
+  { to: '/insights', label: 'Insights', page: true },
+  { to: '/#about', label: 'About' },
 ]
 
 export function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-2.5" aria-label="SerenityTech home">
+    <Link to="/" className="flex items-center gap-2.5" aria-label="SerenityTech home">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
         <rect width="64" height="64" rx="16" fill="#101d31" stroke="#45d6c0" strokeOpacity="0.4" />
         <path
@@ -24,7 +26,30 @@ export function Logo() {
       <span className="font-display text-lg font-semibold tracking-tight text-fog-100">
         Serenity<span className="text-tide-400">Tech</span>
       </span>
-    </a>
+    </Link>
+  )
+}
+
+const baseLink = 'text-sm font-medium transition hover:text-tide-300'
+
+function NavItem({ link, className = '', onClick }) {
+  if (link.page) {
+    return (
+      <NavLink
+        to={link.to}
+        onClick={onClick}
+        className={({ isActive }) =>
+          `${baseLink} ${isActive ? 'text-tide-300' : 'text-fog-300'} ${className}`
+        }
+      >
+        {link.label}
+      </NavLink>
+    )
+  }
+  return (
+    <Link to={link.to} onClick={onClick} className={`${baseLink} text-fog-300 ${className}`}>
+      {link.label}
+    </Link>
   )
 }
 
@@ -49,19 +74,13 @@ export default function Navbar() {
     >
       <nav className="shell flex h-16 items-center justify-between">
         <Logo />
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-medium text-fog-300 transition hover:text-tide-300"
-            >
-              {l.label}
-            </a>
+            <NavItem key={l.to} link={l} />
           ))}
-          <a href="#contact" className="btn-primary !px-5 !py-2">
+          <Link to="/#contact" className="btn-primary !px-5 !py-2">
             Book a consultation
-          </a>
+          </Link>
         </div>
         <button
           type="button"
@@ -77,18 +96,16 @@ export default function Navbar() {
         <div className="border-t border-fog-100/10 bg-harbor-900/95 backdrop-blur-md md:hidden">
           <div className="shell flex flex-col gap-1 py-4">
             {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-fog-300 hover:bg-harbor-800 hover:text-fog-100"
+              <NavItem
+                key={l.to}
+                link={l}
+                className="rounded-lg px-3 py-2.5 hover:bg-harbor-800"
                 onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </a>
+              />
             ))}
-            <a href="#contact" className="btn-primary mt-2 justify-center" onClick={() => setOpen(false)}>
+            <Link to="/#contact" className="btn-primary mt-2 justify-center" onClick={() => setOpen(false)}>
               Book a consultation
-            </a>
+            </Link>
           </div>
         </div>
       )}

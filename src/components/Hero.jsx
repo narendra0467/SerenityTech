@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowRight, GraduationCap } from 'lucide-react'
 import CountUp from './CountUp.jsx'
 
@@ -48,9 +49,9 @@ export default function Hero() {
             <a href="#contact" className="btn-primary">
               Book a consultation <ArrowRight size={16} />
             </a>
-            <a href="#academy" className="btn-ghost">
+            <Link to="/academy" className="btn-ghost">
               <GraduationCap size={16} /> Explore the Academy
-            </a>
+            </Link>
           </div>
         </div>
 

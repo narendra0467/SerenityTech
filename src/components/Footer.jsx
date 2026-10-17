@@ -1,28 +1,32 @@
+import { Link } from 'react-router-dom'
 import { Logo } from './Navbar.jsx'
 
 const columns = [
   {
     title: 'Services',
     links: [
-      { href: '#services', label: 'Cloud consulting' },
-      { href: '#services', label: 'Data engineering' },
-      { href: '#services', label: 'Networking & infrastructure' },
+      { to: '/#services', label: 'Cloud consulting' },
+      { to: '/#services', label: 'Data engineering' },
+      { to: '/#services', label: 'Networking & infrastructure' },
+      { to: '/#offers', label: 'Fixed-scope starters' },
     ],
   },
   {
     title: 'Academy',
     links: [
-      { href: '#academy', label: 'Training tracks' },
-      { href: '#academy', label: 'Career services' },
-      { href: '#contact', label: 'Free intro call' },
+      { to: '/academy', label: 'Training tracks' },
+      { to: '/academy#quiz', label: 'Find your track' },
+      { to: '/academy#career', label: 'Career services' },
+      { to: '/#contact', label: 'Free intro call' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { href: '#about', label: 'About us' },
-      { href: '#process', label: 'How we work' },
-      { href: '#contact', label: 'Contact' },
+      { to: '/#about', label: 'About us' },
+      { to: '/#process', label: 'How we work' },
+      { to: '/insights', label: 'Insights' },
+      { to: '/#contact', label: 'Contact' },
     ],
   },
 ]
@@ -46,9 +50,9 @@ export default function Footer() {
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <a href={l.href} className="text-sm text-fog-300 transition hover:text-tide-300">
+                      <Link to={l.to} className="text-sm text-fog-300 transition hover:text-tide-300">
                         {l.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

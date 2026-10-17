@@ -10,6 +10,7 @@ reviews, mock interviews, and mentorship).
 - [Vite](https://vite.dev) + React 19
 - Tailwind CSS v4 (via `@tailwindcss/vite`)
 - three.js + @react-three/fiber (3D network globe in the hero, lazy-loaded)
+- react-router (pages: `/`, `/academy`, `/insights`, `/insights/:slug`)
 - lucide-react icons
 - Fonts: Bricolage Grotesque (display), Figtree (body), IBM Plex Mono (code/labels)
 
@@ -20,10 +21,15 @@ Single-page site, no backend. The contact form opens the visitor's email app
 
 ```bash
 npm install
-npm run dev      # local dev server with hot reload
-npm run build    # production build → dist/
-npm run preview  # serve the production build locally
+npm run dev            # local dev server with hot reload
+npm run build          # production build → dist/ (base '/', BrowserRouter)
+npm run build:preview  # preview build → dist-preview/ (relative base, MemoryRouter — for the claude.ai preview artifact only)
+npm run preview        # serve the production build locally
 ```
+
+SPA routing fallback is preconfigured for deep links like `/academy`:
+`public/_redirects` (Netlify), `public/staticwebapp.config.json` (Azure Static Web
+Apps); Cloudflare Pages falls back to `index.html` automatically.
 
 ## Deploy (pointing serenitytech.ca at it)
 
