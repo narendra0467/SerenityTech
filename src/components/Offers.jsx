@@ -83,7 +83,7 @@ export default function Offers() {
                   <div className="mt-auto flex items-center justify-between border-t border-fog-100/10 pt-5">
                     <span className="font-mono text-xs text-fog-500">Fixed fee · remote-friendly</span>
                     <Link
-                      to="/#contact"
+                      to="/contact"
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-tide-300 transition hover:text-tide-400"
                     >
                       Book this <ArrowRight size={14} />

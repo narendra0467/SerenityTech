@@ -131,6 +131,20 @@ body::after {
     @apply rounded-full border border-fog-100/10 bg-harbor-900/70 px-3 py-1 font-mono text-xs text-fog-300;
   }
 
+  /* "Skip to content": parked above the viewport until it receives keyboard focus */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    transform: translateY(-300%);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--color-fog-100);
+    outline-offset: 3px;
+  }
+
   .grid-lines {
     background-image:
       linear-gradient(to right, rgb(143 165 186 / 0.06) 1px, transparent 1px),
@@ -177,6 +191,142 @@ body::after {
 
   .word-in {
     animation: word-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+}
+
+/* ── Landing page (Home) additions ─────────────────────────────────────────
+   Everything below is additive: used by Hero and src/components/home/*. */
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ping-soft {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes rail-flow {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(440%);
+  }
+}
+
+@keyframes nudge-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@layer components {
+  /* explicit keyboard focus ring for links/buttons on dark panels */
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--color-tide-300);
+    outline-offset: 3px;
+  }
+  .focus-ring-sand:focus-visible {
+    outline: 2px solid var(--color-sand-300);
+    outline-offset: 3px;
+  }
+
+  /* slow orbit rings around the hero globe */
+  .orbit-ring {
+    animation: orbit-spin 48s linear infinite;
+  }
+  .orbit-ring-reverse {
+    animation: orbit-spin 72s linear infinite reverse;
+  }
+
+  /* small status dot with an expanding halo (colour follows currentColor) */
+  .ping-dot {
+    position: relative;
+    background: currentColor;
+  }
+  .ping-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    animation: ping-soft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgb(143 165 186 / 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Explore-hub navigation cards: accent glow + top hairline on hover/focus */
+  .bento-card {
+    --bento-rgb: 69 214 192;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .bento-card.bento-sand {
+    --bento-rgb: 233 201 143;
+  }
+  .bento-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--bento-rgb) / 0.9), transparent);
+    transform: scaleX(0);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+    pointer-events: none;
+  }
+  .bento-card:hover,
+  .bento-card:focus-visible {
+    border-color: rgb(var(--bento-rgb) / 0.45);
+    background-color: rgb(16 29 49 / 0.85);
+    box-shadow:
+      0 26px 60px -30px rgb(var(--bento-rgb) / 0.4),
+      inset 0 1px 0 rgb(var(--bento-rgb) / 0.08);
+  }
+  .bento-card:hover::after,
+  .bento-card:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* connector between process steps with a travelling highlight */
+  .rail-line {
+    position: relative;
+    overflow: hidden;
+    background: rgb(69 214 192 / 0.3);
+  }
+  .rail-line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, rgb(124 240 221 / 0.95), transparent);
+    animation: rail-flow 4.5s linear infinite backwards;
+    animation-delay: inherit;
+  }
+
+  .nudge-down {
+    animation: nudge-down 1.8s ease-in-out infinite;
   }
 }
 

@@ -5,11 +5,12 @@ const columns = [
   {
     title: 'Services',
     links: [
-      { to: '/#services', label: 'Cloud consulting' },
-      { to: '/#services', label: 'Data engineering' },
-      { to: '/#services', label: 'Networking & infrastructure' },
-      { to: '/#cost', label: 'Cost optimization' },
-      { to: '/#offers', label: 'Fixed-scope starters' },
+      { to: '/services', label: 'Cloud consulting' },
+      { to: '/services', label: 'Data engineering' },
+      { to: '/services', label: 'Networking & infrastructure' },
+      { to: '/services#expertise', label: 'Expertise' },
+      { to: '/services#offers', label: 'Fixed-scope starters' },
+      { to: '/cost-clinic', label: 'Cost Clinic' },
     ],
   },
   {
@@ -18,16 +19,18 @@ const columns = [
       { to: '/academy', label: 'Training tracks' },
       { to: '/academy#quiz', label: 'Find your track' },
       { to: '/academy#career', label: 'Career services' },
-      { to: '/#contact', label: 'Free intro call' },
+      { to: '/contact', label: 'Free intro call' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { to: '/#about', label: 'About us' },
-      { to: '/#process', label: 'How we work' },
+      { to: '/about', label: 'About us' },
+      { to: '/results', label: 'Results' },
+      { to: '/services#process', label: 'How we work' },
       { to: '/insights', label: 'Insights' },
-      { to: '/#contact', label: 'Contact' },
+      { to: '/about#faq', label: 'FAQ' },
+      { to: '/contact', label: 'Contact' },
     ],
   },
 ]
@@ -51,7 +54,10 @@ export default function Footer() {
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link to={l.to} className="text-sm text-fog-300 transition hover:text-tide-300">
+                      <Link
+                        to={l.to}
+                        className="rounded text-sm text-fog-300 transition hover:text-tide-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tide-400"
+                      >
                         {l.label}
                       </Link>
                     </li>

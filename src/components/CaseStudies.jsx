@@ -1,66 +1,21 @@
 import Reveal from './Reveal.jsx'
 import TiltCard from './TiltCard.jsx'
+import { caseStudies } from '../data/caseStudies.js'
 
-/* NOTE: representative drafts — replace challenge/solution/metrics with real
-   engagement facts before launch. */
-const cases = [
-  {
-    industry: 'Kids streaming platform',
-    discipline: 'Data engineering',
-    challenge:
-      'Viewership analytics ran a day behind, so ad targeting and content decisions were always reacting to yesterday.',
-    solution:
-      'Built hundreds of low-latency pipelines analyzing viewership in near-real-time — by title, market, and time slot — feeding ad targeting directly.',
-    metrics: [
-      { value: '100s', label: 'of pipelines in production' },
-      { value: 'day → min', label: 'viewership insight latency' },
-      { value: 'Ad revenue ↑', label: 'via market-level targeting' },
-    ],
-  },
-  {
-    industry: 'Financial services',
-    discipline: 'Cloud migration',
-    challenge:
-      'A datacenter exit deadline of 12 months, with audit and data-residency requirements that ruled out shortcuts.',
-    solution:
-      'Designed the Azure landing zone and ExpressRoute connectivity, then migrated workloads in waves — every environment built from Infrastructure as Code.',
-    metrics: [
-      { value: '120+', label: 'workloads migrated on time' },
-      { value: '0', label: 'missed audit findings' },
-      { value: '−28%', label: 'run cost vs datacenter' },
-    ],
-  },
-  {
-    industry: 'Multi-site healthcare group',
-    discipline: 'Networking',
-    challenge:
-      'Weekly VPN outages between clinics and cloud-hosted records, with no visibility into where traffic was failing.',
-    solution:
-      'Redesigned the WAN as hub-spoke with redundant ExpressRoute, SD-WAN failover, and zero-trust segmentation between sites.',
-    metrics: [
-      { value: '47', label: 'sites standardized' },
-      { value: '99.99%', label: 'uptime since cutover' },
-      { value: '< 1s', label: 'failover, down from 15 min' },
-    ],
-  },
-]
+/* The snapshots (still draft figures) live in src/data/caseStudies.js, shared
+   with the home page. The page headline and lead are in pages/ResultsPage.jsx
+   (PageHeader) — this section only carries a small label heading.
 
+   Metrics: three across only where a card is wide enough (sm–lg, cards stacked
+   full width). On phones and in the three-up grid each metric gets its own row,
+   value left and label right — "day → min" does not fit an 88px column. */
 export default function CaseStudies() {
   return (
-    <section id="results" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="results" className="scroll-mt-24 pt-12 pb-16 sm:pt-14 sm:pb-20">
       <div className="shell">
-        <Reveal>
-          <p className="eyebrow mb-4 text-tide-400">Proof, not promises</p>
-          <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Engagement snapshots.
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm text-fog-500">
-            Representative engagements from our engineers&apos; careers — details anonymized, references
-            available on request.
-          </p>
-        </Reveal>
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {cases.map((c, i) => (
+        <h2 className="eyebrow text-tide-400">Engagement snapshots</h2>
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          {caseStudies.map((c, i) => (
             <Reveal key={c.industry} delay={i * 120} className="h-full">
               <TiltCard className="h-full">
                 <article className="panel flex h-full flex-col p-7">
@@ -71,12 +26,14 @@ export default function CaseStudies() {
                   <p className="eyebrow mt-6 !tracking-[0.2em] text-fog-500">The challenge</p>
                   <p className="mt-2 text-sm leading-relaxed text-fog-300">{c.challenge}</p>
                   <p className="eyebrow mt-5 !tracking-[0.2em] text-fog-500">What we did</p>
-                  <p className="mt-2 text-sm leading-relaxed text-fog-300">{c.solution}</p>
-                  <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-fog-100/10 pt-5">
+                  <p className="mt-2 mb-6 text-sm leading-relaxed text-fog-300">{c.solution}</p>
+                  <dl className="mt-auto grid gap-2.5 border-t border-fog-100/10 pt-5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-1 lg:gap-2.5">
                     {c.metrics.map((m) => (
-                      <div key={m.label}>
-                        <dd className="font-display text-lg font-bold text-tide-300">{m.value}</dd>
-                        <dt className="mt-0.5 text-xs leading-snug text-fog-500">{m.label}</dt>
+                      <div key={m.label} className="flex items-baseline gap-3 sm:block lg:flex">
+                        <dd className="font-display w-32 shrink-0 text-lg leading-snug font-bold text-tide-300 sm:w-auto lg:w-32">
+                          {m.value}
+                        </dd>
+                        <dt className="text-xs leading-snug text-fog-500 sm:mt-0.5 lg:mt-0">{m.label}</dt>
                       </div>
                     ))}
                   </dl>

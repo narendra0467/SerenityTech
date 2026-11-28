@@ -131,10 +131,10 @@ export default function Quiz() {
                   Still a guess until we talk — the intro call is free and takes 20 minutes.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <a href={result.anchor} className="btn-primary !bg-sand-400 !shadow-sand-400/25 hover:!bg-sand-300">
+                  <Link to={`/academy${result.anchor}`} className="btn-primary !bg-sand-400 !shadow-sand-400/25 hover:!bg-sand-300">
                     See the full track <ArrowRight size={16} />
-                  </a>
-                  <Link to="/#contact" className="btn-ghost hover:!border-sand-400/60 hover:!text-sand-300">
+                  </Link>
+                  <Link to="/contact" className="btn-ghost hover:!border-sand-400/60 hover:!text-sand-300">
                     Book a free intro call
                   </Link>
                   <button

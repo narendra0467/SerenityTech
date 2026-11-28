@@ -41,22 +41,15 @@ const services = [
   },
 ]
 
+/* The page headline and lead are in pages/ServicesPage.jsx (PageHeader) — this
+   section only carries a small label heading. */
 export default function Services() {
   return (
-    <section id="services" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="services" className="scroll-mt-24 pt-12 pb-20 sm:pt-14 sm:pb-28">
       <div className="shell">
-        <Reveal>
-          <p className="eyebrow mb-4 text-tide-400">Consulting services</p>
-          <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Senior engineers, end to end: network, cloud, data.
-          </h2>
-          <p className="mt-4 max-w-2xl text-fog-300">
-            Most problems we see live in the seams between disciplines. Because we have all three under
-            one roof, nothing falls between them.
-          </p>
-        </Reveal>
+        <h2 className="eyebrow text-tide-400">What we do</h2>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 120} className="h-full">
               <TiltCard className="h-full">

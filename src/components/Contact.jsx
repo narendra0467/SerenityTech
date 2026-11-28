@@ -3,7 +3,10 @@ import Reveal from './Reveal.jsx'
 
 const CONTACT_EMAIL = 'hello@serenitytech.ca' // TODO: replace with the real inbox
 
-export default function Contact() {
+/* The page headline and lead are in pages/ContactPage.jsx (PageHeader) — this
+   section only carries a small label heading. `aside` is optional extra content
+   rendered under the contact details. */
+export default function Contact({ aside = null }) {
   const handleSubmit = (e) => {
     e.preventDefault()
     const data = new FormData(e.target)
@@ -13,18 +16,12 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="contact" className="scroll-mt-24 pt-10 pb-16 sm:pt-14 sm:pb-20">
       <div className="shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-        <Reveal>
-          <p className="eyebrow mb-4 text-tide-400">Contact</p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Let&apos;s talk.
-          </h2>
-          <p className="mt-4 max-w-md leading-relaxed text-fog-300">
-            Whether you need a cloud roadmap, a data platform, or a career plan — the first
-            conversation is free.
-          </p>
-          <ul className="mt-8 space-y-4 text-sm">
+        {/* the form leads on small screens; the details follow it */}
+        <Reveal className="order-2 lg:order-1">
+          <h2 className="eyebrow text-tide-400">Reach us directly</h2>
+          <ul className="mt-6 space-y-4 text-sm">
             <li className="flex items-center gap-3 text-fog-300">
               <Mail size={17} className="shrink-0 text-tide-400" />
               <span className="select-all font-mono">{CONTACT_EMAIL}</span>
@@ -38,10 +35,11 @@ export default function Contact() {
               We reply within one business day
             </li>
           </ul>
+          {aside}
         </Reveal>
 
-        <Reveal delay={120}>
-          <form onSubmit={handleSubmit} className="panel grid gap-5 p-7 sm:p-8">
+        <Reveal className="order-1 lg:order-2">
+          <form onSubmit={handleSubmit} className="panel border-glow grid gap-5 p-7 sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-fog-300">

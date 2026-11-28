@@ -18,7 +18,6 @@ import {
   LifeBuoy,
 } from 'lucide-react'
 import Reveal from '../components/Reveal.jsx'
-import TiltCard from '../components/TiltCard.jsx'
 import Quiz from '../components/Quiz.jsx'
 import Faq from '../components/Faq.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
@@ -47,7 +46,7 @@ function CertChip({ code, className = '' }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${base} transition hover:border-sand-300/60 hover:bg-sand-400/15 hover:text-sand-200`}
+      className={`${base} transition hover:border-sand-300/60 hover:bg-sand-400/15 hover:text-fog-100`}
       title={`Official ${code} certification page`}
     >
       {code} ↗
@@ -265,10 +264,10 @@ export default function AcademyPage() {
             actually ask for, and backed by 1:1 career support until you&apos;re hired.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a href="#quiz" className="btn-primary !bg-sand-400 !shadow-sand-400/25 hover:!bg-sand-300">
+            <Link to="/academy#quiz" className="btn-primary !bg-sand-400 !shadow-sand-400/25 hover:!bg-sand-300">
               Find your track <ArrowRight size={16} />
-            </a>
-            <Link to="/#contact" className="btn-ghost hover:!border-sand-400/60 hover:!text-sand-300">
+            </Link>
+            <Link to="/contact" className="btn-ghost hover:!border-sand-400/60 hover:!text-sand-300">
               Book a free intro call
             </Link>
           </div>
@@ -428,7 +427,7 @@ export default function AcademyPage() {
                 </p>
               </div>
               <Link
-                to="/#contact"
+                to="/contact"
                 className="btn-primary shrink-0 !bg-sand-400 !shadow-sand-400/25 hover:!bg-sand-300"
               >
                 Book your free intro call <ArrowRight size={16} />

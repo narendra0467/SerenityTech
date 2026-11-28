@@ -19,15 +19,17 @@ const values = [
   },
 ]
 
+/* The page headline is in pages/AboutPage.jsx (PageHeader) — this section only
+   carries a small label heading. */
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 border-y border-fog-100/5 bg-harbor-950/50 py-20 sm:py-28">
+    <section
+      id="about"
+      className="scroll-mt-24 border-y border-fog-100/5 bg-harbor-950/50 py-14 sm:py-20"
+    >
       <div className="shell grid gap-12 lg:grid-cols-[1fr_1fr]">
         <Reveal>
-          <p className="eyebrow mb-4 text-tide-400">About SerenityTech</p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Built by engineers, not salespeople.
-          </h2>
+          <h2 className="eyebrow text-tide-400">Who we are</h2>
           <p className="mt-5 leading-relaxed text-fog-300">
             SerenityTech Inc. is a Canadian consultancy founded by a group of engineers who have each
             spent more than a decade building networks, cloud platforms, and data systems for

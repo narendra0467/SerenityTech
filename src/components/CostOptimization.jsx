@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { ShieldAlert, MoonStar, Timer, Unplug, ArrowRight } from 'lucide-react'
+import { ShieldAlert, MoonStar, Timer, Unplug } from 'lucide-react'
 import Reveal from './Reveal.jsx'
+import { defender, defenderStats } from '../data/costClinic.js'
 
 const leaks = [
   {
@@ -105,30 +105,24 @@ function DefenderCalculator() {
   )
 }
 
+/* The page headline, lead and "free cost leak check" button are in
+   pages/CostClinicPage.jsx (PageHeader), and its PageNav cards carry the closing
+   calls to action — this section only has a small label heading and no CTA row
+   of its own. The Defender figures come from src/data/costClinic.js. */
 export default function CostOptimization() {
   return (
     <section
       id="cost"
-      className="relative scroll-mt-24 overflow-hidden border-y border-fog-100/5 bg-harbor-950/50 py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden border-y border-fog-100/5 bg-harbor-950/50 py-14 sm:py-20"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="animate-drift absolute -top-40 left-[-10rem] h-[30rem] w-[30rem] rounded-full bg-tide-500/10 blur-[130px]" />
         <div className="animate-drift-slow absolute bottom-[-10rem] right-[-10rem] h-[26rem] w-[26rem] rounded-full bg-sand-400/10 blur-[130px]" />
       </div>
       <div className="shell relative">
-        <Reveal>
-          <p className="eyebrow mb-4 text-tide-400">FinOps · cost optimization</p>
-          <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Do you know what your cloud quietly costs?
-          </h2>
-          <p className="mt-4 max-w-2xl text-fog-300">
-            Most waste hides in defaults: security plans nobody re-checked, idle compute, machines
-            running at 2 a.m. for no one, and orphans left behind by deleted workloads. We find it,
-            price it, and remove it.
-          </p>
-        </Reveal>
+        <h2 className="eyebrow text-tide-400">Where the money leaks</h2>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
           {leaks.map((l, i) => (
             <Reveal key={l.title} delay={i * 90} className="h-full">
               <div className="panel flex h-full flex-col p-6">
@@ -153,26 +147,23 @@ export default function CostOptimization() {
             <div>
               <p className="eyebrow text-tide-400">A real one</p>
               <h3 className="font-display mt-3 text-2xl font-semibold text-fog-100">
-                The $240K Defender for Cloud surprise.
+                The {defender.headline} Defender for Cloud surprise.
               </h3>
               <p className="mt-4 leading-relaxed text-fog-300">
                 An organization came to us with storage accounts pushing ~23 million transactions a day —
-                and Defender for Cloud charges around $240K a year across the estate. The cause: storage
+                and Defender for Cloud charges around {defender.headline} a year across the estate. The cause: storage
                 accounts still sitting on the legacy per-transaction plan, billing $0.02 for every 10,000
                 transactions, forever.
               </p>
               <p className="mt-3 leading-relaxed text-fog-300">
                 The fix was almost embarrassing: moving to the current per-storage-account plan — $10 a
-                month with 73 million transactions included. Same protection, roughly 80% off that bill.
-                The change took an afternoon. Knowing to look is the skill.
+                month with 73 million transactions included. Same protection, roughly{' '}
+                {defender.savingsPct}% off that bill. The change took an afternoon. Knowing to look is
+                the skill.
               </p>
             </div>
             <div className="grid content-center gap-5">
-              {[
-                { value: '~$240K/yr', label: 'what the legacy plan was costing' },
-                { value: '~80%', label: 'cut from the Defender bill' },
-                { value: '1 afternoon', label: 'to implement the fix' },
-              ].map((s) => (
+              {defenderStats.map((s) => (
                 <div key={s.label} className="border-l-2 border-tide-400/40 pl-4">
                   <p className="font-display text-3xl font-bold text-tide-300">{s.value}</p>
                   <p className="mt-1 text-sm text-fog-500">{s.label}</p>
@@ -184,17 +175,6 @@ export default function CostOptimization() {
 
         <Reveal delay={100} className="mt-8">
           <DefenderCalculator />
-        </Reveal>
-
-        <Reveal className="mt-12">
-          <div className="flex flex-wrap items-center gap-4">
-            <Link to="/#contact" className="btn-primary">
-              Get a free cost leak check <ArrowRight size={16} />
-            </Link>
-            <a href="#offers" className="btn-ghost">
-              See our fixed-scope audits
-            </a>
-          </div>
         </Reveal>
       </div>
     </section>

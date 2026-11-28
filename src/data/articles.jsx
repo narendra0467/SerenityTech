@@ -29,7 +29,7 @@ export const articles = [
     cta: {
       text: 'Want your estate checked against all seven?',
       label: 'Book a Well-Architected Review',
-      to: '/#offers',
+      to: '/services#offers',
     },
     body: (
       <>
@@ -170,7 +170,7 @@ export const articles = [
     cta: {
       text: 'Want this roadmap personalized to where you are?',
       label: 'Book a free career consult',
-      to: '/#contact',
+      to: '/contact',
     },
     body: (
       <>

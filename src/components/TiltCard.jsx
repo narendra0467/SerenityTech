@@ -2,7 +2,8 @@ import { useRef } from 'react'
 
 const GLOWS = { tide: '69 214 192', sand: '233 201 143' }
 
-/* 3D mouse-tilt wrapper with a cursor-tracking spotlight. Inert on touch devices. */
+/* 3D mouse-tilt wrapper with a cursor-tracking spotlight. Inert on touch devices;
+   with reduced motion the spotlight still follows the cursor but nothing tilts. */
 export default function TiltCard({ children, className = '', glow = 'tide', max = 7 }) {
   const ref = useRef(null)
 
@@ -14,6 +15,7 @@ export default function TiltCard({ children, className = '', glow = 'tide', max 
     const py = (e.clientY - r.top) / r.height
     el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`)
     el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * max).toFixed(2)}deg) rotateY(${((px - 0.5) * max).toFixed(2)}deg)`
   }
 
