@@ -20,6 +20,7 @@ const Note = (props) => (
 export const articles = [
   {
     slug: 'azure-landing-zone-mistakes',
+    scene: 'services',
     title: 'Seven Azure landing zone mistakes we keep fixing',
     tag: 'Cloud',
     date: 'October 2026',
@@ -91,6 +92,7 @@ export const articles = [
   },
   {
     slug: 'azure-data-certs-after-dp-203',
+    scene: 'academy',
     title: 'The Azure data engineer cert path after DP-203',
     tag: 'Careers',
     date: 'September 2026',
@@ -161,6 +163,7 @@ export const articles = [
   },
   {
     slug: 'help-desk-to-cloud-engineer',
+    scene: 'process',
     title: 'Help desk to cloud engineer: a realistic 9-month roadmap',
     tag: 'Careers',
     date: 'October 2026',

@@ -342,3 +342,46 @@ body::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── 3D scenes ──────────────────────────────────────────────────────────────
+   The box <Scene3D> renders (src/components/three/Scene3D.jsx). It fills its
+   parent unless utility classes position/size it. The glow is what shows while
+   the 3D loads, without WebGL, and (dimmed) behind the finished picture. */
+@layer components {
+  .scene3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .scene3d-glow {
+    position: absolute;
+    inset: 8%;
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      rgb(var(--scene-rgb, 69 214 192) / 0.2),
+      rgb(var(--scene-rgb, 69 214 192) / 0.07) 55%,
+      transparent
+    );
+    transition: opacity 0.9s ease;
+  }
+  .scene3d[data-status="ready"] .scene3d-glow {
+    opacity: 0.45;
+  }
+  .scene3d-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .scene3d-canvas {
+    position: absolute;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  .scene3d[data-status="ready"] .scene3d-canvas {
+    opacity: 1;
+  }
+}

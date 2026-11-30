@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import {
   BrowserRouter,
   MemoryRouter,
@@ -23,6 +23,10 @@ import ArticlePage from './pages/ArticlePage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
 import NotFound from './pages/NotFound.jsx'
+
+// Development-only contact sheet of the 3D scenes (/__scenes). The condition is a
+// build-time constant, so production and preview builds do not contain the page.
+const SceneGallery = import.meta.env.DEV ? lazy(() => import('./pages/SceneGallery.jsx')) : null
 
 // The preview build runs inside an iframe where the URL bar can't change;
 // MemoryRouter keeps navigation working there. Real hosting uses clean URLs.
@@ -341,6 +345,16 @@ export default function App() {
               <Route path="/insights/:slug" element={<ArticlePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              {SceneGallery && (
+                <Route
+                  path="/__scenes"
+                  element={
+                    <Suspense fallback={null}>
+                      <SceneGallery />
+                    </Suspense>
+                  }
+                />
+              )}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </PageBoundary>

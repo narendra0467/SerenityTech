@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, RotateCcw } from 'lucide-react'
 import Reveal from './Reveal.jsx'
+import SectionScene from './SectionScene.jsx'
 
 const QUESTIONS = [
   {
@@ -79,9 +80,19 @@ export default function Quiz() {
   const restart = () => setAnswers([])
 
   return (
-    <section id="quiz" className="scroll-mt-24 border-y border-fog-100/5 bg-harbor-950/50 py-20 sm:py-28">
+    <section
+      id="quiz"
+      className="scroll-mt-24 overflow-x-clip border-y border-fog-100/5 bg-harbor-950/50 py-20 sm:py-28"
+    >
       <div className="shell max-w-3xl">
-        <Reveal>
+        <Reveal className="relative">
+          {/* the column is narrow: from xl up the object stands in the margin beside it */}
+          <SectionScene
+            scene="insights"
+            accent="sand"
+            small="-top-[4.75rem] right-0 h-28 w-28 sm:-top-24 sm:h-36 sm:w-36 xl:hidden"
+            large="top-0 -right-60 hidden h-56 w-56 xl:block"
+          />
           <p className="eyebrow mb-4 text-sand-400">60-second quiz</p>
           <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Not sure which track? Answer three questions.

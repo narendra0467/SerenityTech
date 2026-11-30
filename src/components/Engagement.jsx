@@ -1,6 +1,7 @@
 import { Briefcase, CalendarClock, Users, GraduationCap } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import TiltCard from './TiltCard.jsx'
+import SectionScene from './SectionScene.jsx'
 
 const models = [
   {
@@ -29,7 +30,8 @@ export default function Engagement() {
   return (
     <section id="engagement" className="scroll-mt-24 border-y border-fog-100/5 bg-harbor-950/50 py-20 sm:py-28">
       <div className="shell">
-        <Reveal>
+        <Reveal className="relative">
+          <SectionScene scene="about" />
           <p className="eyebrow mb-4 text-tide-400">Engagement models</p>
           <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Ways to work with us.

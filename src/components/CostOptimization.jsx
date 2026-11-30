@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { ShieldAlert, MoonStar, Timer, Unplug } from 'lucide-react'
 import Reveal from './Reveal.jsx'
+import Scene3D from './three/Scene3D.jsx'
+import { PanelScene } from './SectionScene.jsx'
 import { defender, defenderStats } from '../data/costClinic.js'
 
 const leaks = [
@@ -41,8 +43,12 @@ function DefenderCalculator() {
   const savingsPct = Math.max(0, Math.round((1 - modern / classic) * 100))
 
   return (
-    <div className="panel border-glow p-7 sm:p-8">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
+    <div className="panel border-glow overflow-hidden p-7 sm:p-8">
+      {/* the gauge sits whole in the top-right corner; the title row keeps clear of it */}
+      <div className="absolute top-0 right-0 h-28 w-28 sm:top-1 sm:right-2 sm:h-36 sm:w-36">
+        <Scene3D scene="cost" compact />
+      </div>
+      <div className="relative flex flex-wrap items-baseline justify-between gap-3 pr-24 sm:pr-36">
         <h3 className="font-display text-xl font-semibold text-fog-100">Calculate it yourself</h3>
         <span className="font-mono text-xs text-fog-500">Defender for Storage · one storage account</span>
       </div>
@@ -120,6 +126,11 @@ export default function CostOptimization() {
         <div className="animate-drift-slow absolute bottom-[-10rem] right-[-10rem] h-[26rem] w-[26rem] rounded-full bg-sand-400/10 blur-[130px]" />
       </div>
       <div className="shell relative">
+        {/* the two connectors pulled apart: a leak. Beside the label on phones,
+            lifted into the section's top padding on wider screens */}
+        <div className="absolute -top-10 right-5 h-24 w-24 max-[359px]:-top-8 max-[359px]:h-20 max-[359px]:w-20 sm:-top-14 sm:right-8 sm:h-32 sm:w-32 lg:-top-16 lg:h-36 lg:w-36">
+          <Scene3D scene="notfound" compact />
+        </div>
         <h2 className="eyebrow text-tide-400">Where the money leaks</h2>
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -142,9 +153,11 @@ export default function CostOptimization() {
           ))}
         </div>
 
-        <Reveal className="mt-12">
-          <div className="panel grid gap-8 p-7 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
-            <div>
+        {/* the top margin leaves room for the object standing on the panel's edge */}
+        <Reveal className="mt-20 sm:mt-24 lg:mt-20">
+          <div className="panel relative grid gap-8 p-7 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <PanelScene scene="results" />
+            <div className="relative">
               <p className="eyebrow text-tide-400">A real one</p>
               <h3 className="font-display mt-3 text-2xl font-semibold text-fog-100">
                 The {defender.headline} Defender for Cloud surprise.
@@ -162,7 +175,7 @@ export default function CostOptimization() {
                 the skill.
               </p>
             </div>
-            <div className="grid content-center gap-5">
+            <div className="relative grid content-center gap-5">
               {defenderStats.map((s) => (
                 <div key={s.label} className="border-l-2 border-tide-400/40 pl-4">
                   <p className="font-display text-3xl font-bold text-tide-300">{s.value}</p>

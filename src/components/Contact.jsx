@@ -1,5 +1,6 @@
 import { Mail, MapPin, Clock, Send } from 'lucide-react'
 import Reveal from './Reveal.jsx'
+import Scene3D from './three/Scene3D.jsx'
 
 const CONTACT_EMAIL = 'hello@serenitytech.ca' // TODO: replace with the real inbox
 
@@ -19,7 +20,11 @@ export default function Contact({ aside = null }) {
     <section id="contact" className="scroll-mt-24 pt-10 pb-16 sm:pt-14 sm:pb-20">
       <div className="shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         {/* the form leads on small screens; the details follow it */}
-        <Reveal className="order-2 lg:order-1">
+        <Reveal className="relative order-2 lg:order-1">
+          {/* section accent in the free space right of the short contact lines */}
+          <div className="absolute -top-8 right-0 h-24 w-24 max-[359px]:h-20 max-[359px]:w-20 sm:-top-6 sm:h-36 sm:w-36 lg:-top-9 lg:h-28 lg:w-28 xl:h-32 xl:w-32">
+            <Scene3D scene="hero" compact />
+          </div>
           <h2 className="eyebrow text-tide-400">Reach us directly</h2>
           <ul className="mt-6 space-y-4 text-sm">
             <li className="flex items-center gap-3 text-fog-300">

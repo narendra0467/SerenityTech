@@ -1,14 +1,13 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowDown, GraduationCap, Activity, TrendingDown, Workflow, Check } from 'lucide-react'
 import CountUp from './CountUp.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
+import Scene3D from './three/Scene3D.jsx'
 import { pageLinks } from '../data/nav.js'
 import { glanceStats } from '../data/stats.js'
 import { headlineMetrics } from '../data/caseStudies.js'
 import { defender } from '../data/costClinic.js'
-
-const NetworkGlobe = lazy(() => import('./three/NetworkGlobe.jsx'))
 
 const ROTATING = ['cloud.', 'data.', 'network.', 'cloud bill.']
 
@@ -52,15 +51,16 @@ function Assurances({ className }) {
 }
 
 /* Below the lg breakpoint the navbar links sit behind the menu button, so the
-   first screen carries its own buttons to every page. */
+   hero carries its own buttons to every page: under the text from sm up, under
+   the globe on phones (rendered twice, one of them hidden). */
 const shortcutTones = {
   tide: 'focus-ring hover:border-tide-400/50 hover:text-tide-300',
   sand: 'focus-ring-sand border-sand-400/25 text-sand-300 hover:border-sand-400/60',
 }
 
-function PageShortcuts() {
+function PageShortcuts({ className }) {
   return (
-    <nav aria-label="Pages" className="mt-6 lg:hidden">
+    <nav aria-label="Pages" className={className}>
       <ul className="flex flex-wrap gap-2">
         {pageLinks.map((l) => (
           <li key={l.to}>
@@ -79,7 +79,9 @@ function PageShortcuts() {
   )
 }
 
-// Shown instead of the 3D globe when WebGL is unavailable or its chunk fails to load.
+// Last-resort stand-in for the globe. <Scene3D> already falls back to a soft
+// glow by itself without WebGL or if the 3D code fails to load; this only shows
+// if the placement itself throws.
 const globeFallback = <div className="h-full w-full rounded-full bg-tide-500/10 blur-3xl" />
 
 /* Floating KPI cards around the globe — one per craft, each figure taken from
@@ -100,7 +102,8 @@ const kpis = [
     label: 'off a Defender bill',
     tone: 'text-sand-300',
     badge: 'bg-sand-400/10 text-sand-300',
-    position: 'right-0 top-[40%]',
+    // phones: off the middle of the sphere, over its lower-right limb
+    position: 'right-0 top-[64%] sm:top-[40%]',
     delay: '1.4s',
   },
   {
@@ -109,7 +112,7 @@ const kpis = [
     label: 'pipelines in production',
     tone: 'text-tide-300',
     badge: 'bg-tide-400/10 text-tide-300',
-    position: 'bottom-3 left-2 sm:bottom-8 sm:left-8',
+    position: '-bottom-3 left-0 sm:bottom-8 sm:left-8',
     delay: '2.6s',
   },
 ]
@@ -168,7 +171,9 @@ export default function Hero() {
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </p>
-          <PageShortcuts />
+          {/* on phones the shortcuts sit under the globe (below), so the globe
+              is on the first screen */}
+          <PageShortcuts className="mt-6 hidden sm:block lg:hidden" />
           <Assurances className="mt-7 hidden lg:flex" />
         </div>
 
@@ -195,9 +200,7 @@ export default function Hero() {
             >
               {/* without the boundary a globe failure would unmount the whole page */}
               <ErrorBoundary fallback={globeFallback}>
-                <Suspense fallback={null}>
-                  <NetworkGlobe />
-                </Suspense>
+                <Scene3D scene="hero" />
               </ErrorBoundary>
             </div>
 
@@ -236,6 +239,7 @@ export default function Hero() {
               see the results
             </Link>
           </p>
+          <PageShortcuts className="relative z-10 mt-6 sm:hidden" />
           <Assurances className="relative z-10 mt-6 flex justify-center lg:hidden" />
         </div>
       </div>

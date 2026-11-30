@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import TiltCard from './TiltCard.jsx'
+import Scene3D from './three/Scene3D.jsx'
+import { sceneForRoute } from './SectionScene.jsx'
 
 const COLS = {
   1: '',
@@ -41,7 +43,10 @@ function toneFor(item) {
 }
 
 /* "Keep exploring" button cards for the bottom of a page.
-   items = [{ to, label, blurb }] — routes are react-router paths. */
+   items = [{ to, label, blurb }] — routes are react-router paths.
+   Each card carries the 3D object of the page it leads to (compact, top-right
+   corner). The index sits beside it and the label starts underneath, so the
+   layout holds at every card width — four to a row at 1024px they are 225px. */
 export default function PageNav({ items = [], eyebrow = 'Keep exploring', title = 'Where to next?' }) {
   if (!items.length) return null
   return (
@@ -54,16 +59,22 @@ export default function PageNav({ items = [], eyebrow = 'Keep exploring', title 
         <ul className={`mt-8 grid gap-5 ${COLS[items.length] ?? 'sm:grid-cols-2 lg:grid-cols-3'}`}>
           {items.map((item, i) => {
             const tone = toneFor(item)
+            const scene = sceneForRoute(item.to)
             return (
               <li key={item.to}>
                 <Reveal delay={i * 90} className="h-full">
                   <TiltCard glow={tone.glow} className="h-full">
                     <Link
                       to={item.to}
-                      className={`panel group flex h-full flex-col p-6 transition focus-visible:outline-2 focus-visible:outline-offset-2 ${tone.card}`}
+                      className={`panel group relative flex h-full flex-col overflow-hidden p-6 transition focus-visible:outline-2 focus-visible:outline-offset-2 ${tone.card}`}
                     >
-                      <span className={`font-mono text-xs ${tone.index}`}>0{i + 1}</span>
-                      <span className="mt-3 flex items-center justify-between gap-3">
+                      {scene && (
+                        <span className="absolute top-0 right-0 block h-28 w-28">
+                          <Scene3D scene={scene} accent={tone.glow} compact />
+                        </span>
+                      )}
+                      <span className={`font-mono text-xs ${tone.index} ${scene ? 'mb-11' : ''}`}>0{i + 1}</span>
+                      <span className="relative mt-3 flex items-center justify-between gap-3">
                         <span className="font-display text-lg font-semibold text-fog-100">{item.label}</span>
                         <ArrowRight
                           size={18}
@@ -72,7 +83,7 @@ export default function PageNav({ items = [], eyebrow = 'Keep exploring', title 
                         />
                       </span>
                       {item.blurb && (
-                        <span className="mt-2 text-sm leading-relaxed text-fog-500">{item.blurb}</span>
+                        <span className="relative mt-2 text-sm leading-relaxed text-fog-500">{item.blurb}</span>
                       )}
                     </Link>
                   </TiltCard>

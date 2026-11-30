@@ -1,10 +1,12 @@
 import { Cloud, Database, Network, Check } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import TiltCard from './TiltCard.jsx'
+import { CardScene } from './SectionScene.jsx'
 
 const services = [
   {
     icon: Cloud,
+    scene: 'services',
     title: 'Cloud consulting',
     blurb: 'Azure and AWS, architected for the long run — not just for the demo.',
     points: [
@@ -17,6 +19,7 @@ const services = [
   },
   {
     icon: Database,
+    scene: 'results',
     title: 'Data engineering',
     blurb: 'Pipelines your analysts can actually trust, on platforms your team can run.',
     points: [
@@ -29,6 +32,7 @@ const services = [
   },
   {
     icon: Network,
+    scene: 'notfound',
     title: 'Networking & hybrid infrastructure',
     blurb: 'The plumbing everyone forgets about — until it leaks.',
     points: [
@@ -53,7 +57,8 @@ export default function Services() {
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 120} className="h-full">
               <TiltCard className="h-full">
-                <article className="panel group flex h-full flex-col p-7 transition hover:border-tide-400/40">
+                <article className="panel group relative flex h-full flex-col overflow-hidden p-7 transition hover:border-tide-400/40">
+                  <CardScene scene={s.scene} className="md:max-lg:h-20 md:max-lg:w-20" />
                   <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tide-400/10 text-tide-300">
                     <s.icon size={22} />
                   </div>

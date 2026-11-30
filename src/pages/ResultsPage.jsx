@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import PageNav from '../components/PageNav.jsx'
 import CaseStudies from '../components/CaseStudies.jsx'
 import Reveal from '../components/Reveal.jsx'
+import { PanelScene } from '../components/SectionScene.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { defender, defenderStats } from '../data/costClinic.js'
 
@@ -36,6 +37,7 @@ export default function ResultsPage() {
     <>
       <PageHeader
         eyebrow="Results"
+        scene="results"
         title="Proof, not promises."
         lead="Representative engagements from our engineers’ careers — details anonymized, references available on request."
       >
@@ -54,7 +56,8 @@ export default function ResultsPage() {
         <div className="shell">
           <Reveal>
             <div className="panel border-glow grid gap-8 p-7 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
+              <PanelScene scene="cost" />
+              <div className="relative">
                 <p className="eyebrow text-tide-400">From the cost clinic</p>
                 <h2 className="font-display mt-3 text-2xl font-semibold text-balance text-fog-100 sm:text-3xl">
                   The {defender.headline} Defender for Cloud surprise.
@@ -69,7 +72,7 @@ export default function ResultsPage() {
                   Read the full story <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
-              <div className="grid content-center gap-5">
+              <div className="relative grid content-center gap-5">
                 {defenderStats.map((s) => (
                   <div key={s.label} className="border-l-2 border-tide-400/40 pl-4">
                     <p className="font-display text-3xl font-bold text-tide-300">{s.value}</p>

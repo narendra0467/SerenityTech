@@ -132,6 +132,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Consulting services"
+        scene="services"
         title="Senior engineers, end to end: network, cloud, data."
         lead="Most problems we see live in the seams between disciplines. Because we have all three under one roof, nothing falls between them."
       >

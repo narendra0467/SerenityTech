@@ -34,6 +34,7 @@ export default function CostClinicPage() {
     <>
       <PageHeader
         eyebrow="Cost Clinic · FinOps"
+        scene="cost"
         title="Do you know what your cloud quietly costs?"
         lead="Most waste hides in defaults: security plans nobody re-checked, idle compute, machines running at 2 a.m. for no one, and orphans left behind by deleted workloads. We find it, price it, and remove it."
       >

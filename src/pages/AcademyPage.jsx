@@ -20,6 +20,9 @@ import {
 import Reveal from '../components/Reveal.jsx'
 import Quiz from '../components/Quiz.jsx'
 import Faq from '../components/Faq.jsx'
+import { HeaderScene, HEADER_TEXT, HEADER_MIN_H } from '../components/PageHeader.jsx'
+import SectionScene, { PanelScene } from '../components/SectionScene.jsx'
+import Scene3D from '../components/three/Scene3D.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 
 const CERT_LINKS = {
@@ -83,6 +86,7 @@ const tracks = [
   {
     id: 'track-azure',
     icon: Cloud,
+    scene: 'services',
     title: 'Azure Cloud Engineer',
     duration: '12 weeks',
     format: 'Live online · evenings & weekends',
@@ -102,6 +106,7 @@ const tracks = [
   {
     id: 'track-aws',
     icon: Server,
+    scene: 'notfound',
     title: 'AWS Cloud Engineer',
     duration: '12 weeks',
     format: 'Live online · evenings & weekends',
@@ -122,6 +127,7 @@ const tracks = [
   {
     id: 'track-network',
     icon: Network,
+    scene: 'hero',
     title: 'Network Engineer',
     duration: '10 weeks',
     format: 'Live online · evenings & weekends',
@@ -140,6 +146,7 @@ const tracks = [
   {
     id: 'track-data',
     icon: Database,
+    scene: 'results',
     title: 'Data Engineer',
     duration: '14 weeks',
     format: 'Live online · evenings & weekends',
@@ -243,40 +250,45 @@ export default function AcademyPage() {
   return (
     <>
       {/* hero */}
-      <section className="relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-20">
+      <section
+        className={`relative overflow-hidden pt-40 pb-14 sm:pb-20 lg:flex lg:flex-col lg:justify-center ${HEADER_MIN_H}`}
+      >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="grid-lines absolute inset-0" />
           <div className="animate-drift absolute -top-48 -right-40 h-[34rem] w-[34rem] rounded-full bg-sand-400/15 blur-[130px]" />
           <div className="animate-drift-slow absolute top-20 -left-48 h-[28rem] w-[28rem] rounded-full bg-tide-500/10 blur-[130px]" />
         </div>
+        <HeaderScene scene="academy" accent="sand" />
         <div className="shell relative">
-          <p className="eyebrow mb-5 text-sand-400">SerenityTech Academy</p>
-          <h1 className="font-display max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Train with{' '}
-            <span className="bg-gradient-to-r from-sand-300 to-sand-400 bg-clip-text text-transparent">
-              engineers
-            </span>
-            , not slide-readers.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fog-300">
-            Live, instructor-led tracks into cloud, networking, and data engineering — taught by people
-            with a decade-plus of production experience, built around the certifications employers
-            actually ask for, and backed by 1:1 career support until you&apos;re hired.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link to="/academy#quiz" className="btn-primary !bg-sand-400 !shadow-sand-400/25 hover:!bg-sand-300">
-              Find your track <ArrowRight size={16} />
-            </Link>
-            <Link to="/contact" className="btn-ghost hover:!border-sand-400/60 hover:!text-sand-300">
-              Book a free intro call
-            </Link>
-          </div>
-          <div className="mt-10 flex flex-wrap gap-2">
-            {facts.map((f) => (
-              <span key={f} className="chip">
-                {f}
+          <div className={HEADER_TEXT}>
+            <p className="eyebrow mb-5 text-sand-400">SerenityTech Academy</p>
+            <h1 className="font-display max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+              Train with{' '}
+              <span className="bg-gradient-to-r from-sand-300 to-sand-400 bg-clip-text text-transparent">
+                engineers
               </span>
-            ))}
+              , not slide-readers.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fog-300">
+              Live, instructor-led tracks into cloud, networking, and data engineering — taught by people
+              with a decade-plus of production experience, built around the certifications employers
+              actually ask for, and backed by 1:1 career support until you&apos;re hired.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Link to="/academy#quiz" className="btn-primary !bg-sand-400 !shadow-sand-400/25 hover:!bg-sand-300">
+                Find your track <ArrowRight size={16} />
+              </Link>
+              <Link to="/contact" className="btn-ghost hover:!border-sand-400/60 hover:!text-sand-300">
+                Book a free intro call
+              </Link>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-2">
+              {facts.map((f) => (
+                <span key={f} className="chip">
+                  {f}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -284,7 +296,13 @@ export default function AcademyPage() {
       {/* how it works */}
       <section className="py-16 sm:py-24">
         <div className="shell">
-          <Reveal>
+          <Reveal className="relative">
+            {/* the process scene is about twice as wide as tall: a wide box at lg+ */}
+            <SectionScene
+              scene="process"
+              accent="sand"
+              large="-top-14 right-0 hidden h-52 w-72 lg:block xl:w-80"
+            />
             <p className="eyebrow mb-4 text-sand-400">How it works</p>
             <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
               From first call to first offer.
@@ -310,7 +328,8 @@ export default function AcademyPage() {
       {/* tracks */}
       <section className="border-y border-fog-100/5 bg-harbor-950/50 py-16 sm:py-24">
         <div className="shell">
-          <Reveal>
+          <Reveal className="relative">
+            <SectionScene scene="about" accent="sand" />
             <p className="eyebrow mb-4 text-sand-400">The tracks</p>
             <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
               Four paths. Full curricula. No filler.
@@ -322,8 +341,13 @@ export default function AcademyPage() {
                 <article id={t.id} className="panel scroll-mt-24 p-7 sm:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-5">
                     <div className="flex items-start gap-4">
-                      <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sand-400/10 text-sand-300">
-                        <t.icon size={24} />
+                      {/* the track's 3D object; the flat icon tile comes back if it cannot be shown */}
+                      <div className="-my-3 -ml-3 h-20 w-20 shrink-0 sm:-my-4 sm:h-24 sm:w-24">
+                        <Scene3D scene={t.scene} accent="sand" compact>
+                          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sand-400/10 text-sand-300">
+                            <t.icon size={24} />
+                          </span>
+                        </Scene3D>
                       </div>
                       <div>
                         <h3 className="font-display text-2xl font-semibold text-fog-100">{t.title}</h3>
@@ -361,8 +385,9 @@ export default function AcademyPage() {
       {/* career services */}
       <section id="career" className="scroll-mt-24 py-16 sm:py-24">
         <div className="shell">
-          <Reveal>
-            <p className="eyebrow mb-4 text-sand-400">Beyond the curriculum</p>
+          <Reveal className="relative">
+            <SectionScene scene="results" accent="sand" />
+            <p className="eyebrow mb-4 text-sand-400 max-lg:pr-28">Beyond the curriculum</p>
             <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
               Career services, included in every track.
             </h2>
@@ -380,10 +405,12 @@ export default function AcademyPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-10">
-            <div className="panel p-7">
-              <p className="eyebrow text-sand-400">Certifications we hold — and teach toward</p>
-              <div className="mt-4 flex flex-wrap gap-2">
+          {/* the top margin leaves room for the object standing on the panel's edge */}
+          <Reveal className="mt-20 sm:mt-24">
+            <div className="panel relative p-7">
+              <PanelScene scene="academy" accent="sand" />
+              <p className="eyebrow pr-20 text-sand-400 sm:pr-36 lg:pr-0">Certifications we hold — and teach toward</p>
+              <div className="mt-4 flex flex-wrap gap-2 lg:pr-40 xl:pr-44">
                 {certs.map((c) => (
                   <CertChip key={c} code={c} className="px-3.5 py-1.5" />
                 ))}
@@ -400,7 +427,8 @@ export default function AcademyPage() {
       {/* student FAQ */}
       <section className="border-y border-fog-100/5 bg-harbor-950/50 py-16 sm:py-24">
         <div className="shell">
-          <Reveal>
+          <Reveal className="relative">
+            <SectionScene scene="about" accent="sand" />
             <p className="eyebrow mb-4 text-sand-400">Student questions</p>
             <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
               Asked on almost every intro call.
@@ -419,7 +447,12 @@ export default function AcademyPage() {
         <div className="shell">
           <Reveal>
             <div className="panel border-glow flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center">
-              <div>
+              {/* phones: the object stands on the panel's top-right corner;
+                  from sm up it leads the row, taller than the panel */}
+              <div className="absolute -top-[4.75rem] right-2 h-28 w-28 sm:static sm:-my-10 sm:-ml-3 sm:h-36 sm:w-36 sm:shrink-0">
+                <Scene3D scene="contact" accent="sand" compact />
+              </div>
+              <div className="sm:mr-auto">
                 <h2 className="font-display text-2xl font-semibold text-fog-100">Ready when you are.</h2>
                 <p className="mt-1.5 max-w-xl text-sm text-fog-500">
                   The intro call is free, takes 20 minutes, and ends with a plan — whether or not you

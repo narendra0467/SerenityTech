@@ -28,7 +28,10 @@ import { defender } from '../../data/costClinic.js'
 
    The four list-type visuals (services, academy, insights, about) are hidden
    below the sm breakpoint (`visualFrom="sm"`), so on a phone the hub is six
-   compact button cards instead of a second long scroll. */
+   compact button cards instead of a second long scroll.
+
+   Each card's corner object (`scene`) is the same 3D scene that heads the page
+   it links to, in its compact form. */
 
 const disciplines = [
   {
@@ -185,7 +188,7 @@ function SavingsVisual() {
 
 function AcademyVisual() {
   return (
-    <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+    <ul className="grid gap-2.5 sm:grid-cols-2">
       {tracks.map((t) => (
         <li
           key={t.title}
@@ -296,6 +299,8 @@ export default function ExploreHub() {
               id="hub-services"
               to="/services"
               icon={Layers}
+              scene="services"
+              sceneSize="lg"
               index="01"
               tilt={3}
               eyebrow="Consulting services"
@@ -314,6 +319,8 @@ export default function ExploreHub() {
               id="hub-results"
               to="/results"
               icon={TrendingUp}
+              scene="results"
+              sceneSize="top"
               index="02"
               eyebrow="Proof, not promises"
               title="Engagement snapshots."
@@ -329,6 +336,8 @@ export default function ExploreHub() {
               id="hub-cost"
               to="/cost-clinic"
               icon={Gauge}
+              scene="cost"
+              sceneSize="top"
               index="03"
               eyebrow="Cost Clinic · FinOps"
               title="Do you know what your cloud quietly costs?"
@@ -345,9 +354,10 @@ export default function ExploreHub() {
               to="/academy"
               accent="sand"
               icon={GraduationCap}
+              scene="academy"
+              sceneSize="lg"
               index="04"
               tilt={3}
-              split
               eyebrow="SerenityTech Academy"
               title="Learn from engineers who do this for a living."
               blurb="Four instructor-led tracks into cloud, networking, and data engineering."
@@ -375,6 +385,7 @@ export default function ExploreHub() {
               id="hub-insights"
               to="/insights"
               icon={Newspaper}
+              scene="insights"
               index="05"
               tilt={4}
               eyebrow="Insights"
@@ -393,6 +404,7 @@ export default function ExploreHub() {
               id="hub-about"
               to="/about"
               icon={Users}
+              scene="about"
               index="06"
               tilt={4}
               eyebrow="About SerenityTech"

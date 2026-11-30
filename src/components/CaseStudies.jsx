@@ -1,6 +1,10 @@
 import Reveal from './Reveal.jsx'
 import TiltCard from './TiltCard.jsx'
 import { caseStudies } from '../data/caseStudies.js'
+import { CardScene } from './SectionScene.jsx'
+
+// the object of each snapshot's discipline (see CardScene)
+const SCENES = { 'Data engineering': 'process', 'Cloud migration': 'services', Networking: 'hero' }
 
 /* The snapshots (still draft figures) live in src/data/caseStudies.js, shared
    with the home page. The page headline and lead are in pages/ResultsPage.jsx
@@ -18,8 +22,12 @@ export default function CaseStudies() {
           {caseStudies.map((c, i) => (
             <Reveal key={c.industry} delay={i * 120} className="h-full">
               <TiltCard className="h-full">
-                <article className="panel flex h-full flex-col p-7">
-                  <div className="flex flex-wrap gap-2">
+                <article className="panel relative flex h-full flex-col overflow-hidden p-7">
+                  {/* the chips are stacked wherever the card is narrow, so the longest
+                      one ("Multi-site healthcare group") ends left of the object; under
+                      360px it needs the card's full width and the object is left out */}
+                  <CardScene scene={SCENES[c.discipline] ?? 'results'} className="max-[359px]:hidden sm:!h-24 sm:!w-24 lg:max-xl:hidden" />
+                  <div className="flex flex-col items-start gap-2 sm:max-lg:flex-row sm:max-lg:flex-wrap sm:max-lg:pr-24">
                     <span className="chip">{c.industry}</span>
                     <span className="chip !border-tide-400/25 !text-tide-300">{c.discipline}</span>
                   </div>

@@ -69,6 +69,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
+        scene="contact"
         title="Let’s talk."
         lead="Whether you need a cloud roadmap, a data platform, or a career plan — the first conversation is free."
       />

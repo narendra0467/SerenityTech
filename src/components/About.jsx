@@ -1,19 +1,23 @@
 import { MessagesSquare, ShieldCheck, GraduationCap } from 'lucide-react'
 import Reveal from './Reveal.jsx'
+import Scene3D from './three/Scene3D.jsx'
 
 const values = [
   {
     icon: MessagesSquare,
+    scene: 'insights',
     title: 'Plain answers',
     text: 'No jargon walls. You will always know what we are doing, why, and what it costs.',
   },
   {
     icon: ShieldCheck,
+    scene: 'cost',
     title: 'Production first',
     text: 'We design for day-2 operations — monitoring, cost, and security — not for demo day.',
   },
   {
     icon: GraduationCap,
+    scene: 'academy',
     title: 'Teach as we go',
     text: 'Every engagement leaves your team stronger than we found it. That is the point.',
   },
@@ -46,8 +50,13 @@ export default function About() {
           {values.map((v, i) => (
             <Reveal key={v.title} delay={i * 100}>
               <div className="panel flex items-start gap-4 p-6">
-                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tide-400/10 text-tide-300">
-                  <v.icon size={20} />
+                {/* the value's 3D object; the flat icon tile comes back if it cannot be shown */}
+                <div className="-my-3 -ml-3 h-20 w-20 shrink-0 self-center">
+                  <Scene3D scene={v.scene} compact>
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tide-400/10 text-tide-300">
+                      <v.icon size={20} />
+                    </span>
+                  </Scene3D>
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-semibold text-fog-100">{v.title}</h3>

@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom'
 import { Check, ArrowRight } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import TiltCard from './TiltCard.jsx'
+import SectionScene, { CardScene, CardSceneGap } from './SectionScene.jsx'
 
 const offers = [
   {
     title: 'Cloud Readiness Assessment',
+    scene: 'services',
     duration: '2 weeks',
     text: 'For teams planning a move to Azure or AWS — or wondering what it would really take.',
     deliverables: [
@@ -17,6 +19,7 @@ const offers = [
   },
   {
     title: 'Well-Architected Review',
+    scene: 'insights',
     duration: '1 week',
     text: 'Your existing Azure or AWS estate, scored against the framework pillar by pillar.',
     deliverables: [
@@ -28,6 +31,7 @@ const offers = [
   },
   {
     title: 'Data Platform Audit',
+    scene: 'results',
     duration: '2 weeks',
     text: 'For data teams fighting slow pipelines, surprise bills, or trust issues in reporting.',
     deliverables: [
@@ -39,6 +43,7 @@ const offers = [
   },
   {
     title: 'Cloud Cost Health Check',
+    scene: 'cost',
     duration: '1 week',
     text: 'For anyone whose bill keeps creeping and nobody can say exactly why.',
     deliverables: [
@@ -54,8 +59,9 @@ export default function Offers() {
   return (
     <section id="offers" className="scroll-mt-24 py-20 sm:py-28">
       <div className="shell">
-        <Reveal>
-          <p className="eyebrow mb-4 text-tide-400">Fixed-scope starters</p>
+        <Reveal className="relative">
+          <SectionScene scene="contact" />
+          <p className="eyebrow mb-4 text-tide-400 max-[359px]:pr-24">Fixed-scope starters</p>
           <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Start small. See how we work.
           </h2>
@@ -68,9 +74,13 @@ export default function Offers() {
           {offers.map((o, i) => (
             <Reveal key={o.title} delay={i * 120} className="h-full">
               <TiltCard className="h-full">
-                <article className="panel flex h-full flex-col p-7">
+                <article className="panel relative flex h-full flex-col overflow-hidden p-7">
+                  <CardScene scene={o.scene} />
                   <span className="chip self-start !border-tide-400/25 !text-tide-300">{o.duration}</span>
-                  <h3 className="font-display mt-4 text-xl font-semibold text-fog-100">{o.title}</h3>
+                  <h3 className="font-display mt-4 text-xl font-semibold text-fog-100">
+                    <CardSceneGap />
+                    {o.title}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-fog-500">{o.text}</p>
                   <ul className="mt-5 space-y-2.5 border-t border-fog-100/10 pt-5">
                     {o.deliverables.map((d) => (

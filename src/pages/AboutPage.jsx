@@ -5,6 +5,7 @@ import PageNav from '../components/PageNav.jsx'
 import About from '../components/About.jsx'
 import Faq from '../components/Faq.jsx'
 import Reveal from '../components/Reveal.jsx'
+import SectionScene from '../components/SectionScene.jsx'
 import CountUp from '../components/CountUp.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { consultingFaq } from '../data/faq.js'
@@ -39,6 +40,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About SerenityTech"
+        scene="about"
         title="Built by engineers, not salespeople."
         lead="A team of senior engineers — each with 10+ years in networking, Azure, AWS, and data platforms. We architect, build, and run the systems your business depends on, and we train the people who will own them."
       >
@@ -69,7 +71,8 @@ export default function AboutPage() {
 
       <section id="faq" className="scroll-mt-24 py-20 sm:py-28">
         <div className="shell">
-          <Reveal>
+          <Reveal className="relative">
+            <SectionScene scene="contact" />
             <p className="eyebrow mb-4 text-tide-400">Questions</p>
             <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
               The things buyers ask first.

@@ -9,7 +9,7 @@ reviews, mock interviews, and mentorship).
 
 - [Vite](https://vite.dev) + React 19
 - Tailwind CSS v4 (via `@tailwindcss/vite`)
-- three.js + @react-three/fiber (3D network globe in the hero, lazy-loaded)
+- three.js + @react-three/fiber (a 3D object on every page, lazy-loaded — see **3D scenes**)
 - react-router (client-side routing — see **Pages** below)
 - lucide-react icons
 - Fonts: Bricolage Grotesque (display), Figtree (body), IBM Plex Mono (code/labels)
@@ -50,8 +50,10 @@ Routing is wired in `src/App.jsx`:
   focus to the `#hash` target, or to `<main id="main">`, so keyboard and screen-reader
   users start at the new content. A "Skip to content" button is the first tab stop.
 - `ErrorBoundary` (`src/components/ErrorBoundary.jsx`) wraps the routes and the hero's
-  3D globe: if a page throws, or WebGL / the globe chunk is unavailable, the visitor
-  gets a fallback with the navbar and footer intact instead of a blank page.
+  3D globe: if a page throws, the visitor gets a fallback with the navbar and footer
+  intact instead of a blank page. The 3D itself never takes a page down: without
+  WebGL, or if its code fails to load, every 3D placement shows a soft glow instead
+  (see **3D scenes**).
 - `LegacyAnchorRedirect` forwards the old one-page anchors to their new pages
   (`/#services` → `/services`, `/#offers` → `/services#offers`, `/#results` → `/results`,
   `/#cost` → `/cost-clinic`, `/#about` → `/about`, `/#faq` → `/about#faq`,
@@ -87,6 +89,101 @@ is condensed from the detail pages; the comment at the top of `ExploreHub.jsx` s
 which lines must stay in step with which page. Academy tracks and cert paths live in
 `src/pages/AcademyPage.jsx` and are repeated in `src/components/Quiz.jsx` and the home
 Academy card.
+
+## 3D scenes
+
+Every page carries rendered-looking 3D objects from top to bottom: the home hero
+globe, one in every page banner, one beside every section heading, one on each card of
+the card grids (hub cards, service and offer cards, engagement snapshots, Academy
+tracks, article cards, "Where to next?" cards) and on the highlighted panels. Nowhere
+on the site is more than about a screen and a half of content without one (the article
+text and the footer are the exceptions). All of it lives in `src/components/three/`.
+
+Placing one takes a single component:
+
+```jsx
+import Scene3D from './three/Scene3D.jsx'
+
+<div className="absolute top-0 right-0 h-44 w-44">
+  <Scene3D scene="services" accent="tide" compact />
+</div>
+```
+
+`scene` is a key from `scenes/index.js`, `accent` is `tide` (consulting) or `sand`
+(Academy), `compact` asks for the simplified small version. The box fills its parent;
+size and position the parent. It is decorative (`aria-hidden`, no pointer events).
+`PageHeader` takes `scene="…"`, `BentoCard` takes `scene` + `sceneSize`.
+
+Ready-made placements for the usual spots are in `src/components/SectionScene.jsx`:
+
+| Component | Where it puts the object |
+| --- | --- |
+| `<SectionScene scene="…" />` | beside a section heading: large in the empty right half of the heading row at `lg`+, small in the top-right corner below that |
+| `<PanelScene scene="…" />` | standing on the top-right corner of a highlighted panel |
+| `<CardScene scene="…" />` | in the top-right corner of a card (`<CardSceneGap />` keeps a headline's first line clear of it) |
+
+Which object stands for which subject is the same everywhere, like an icon set (the
+list is in the comment above `CardScene`): cloud → `services`, data → `results`,
+networks → `hero` or `notfound`, delivery → `process`, cost → `cost`, writing and
+audits → `insights`, people → `about`, conversations → `contact`, training → `academy`.
+Where an object replaces a flat icon tile (Academy tracks, About values, hub cards) the
+tile is passed as the `<Scene3D>` child and comes back if the 3D cannot be shown.
+
+| File (`src/components/three/`) | What it is |
+| --- | --- |
+| `Scene3D.jsx` | The component pages use. No three.js in it. |
+| `stage.js` | Registry of the placements on the page; loads the 3D code on demand. |
+| `host.jsx` | The stage: one WebGL context for the whole site, camera, studio environment, lights, render loop. |
+| `kit.jsx` | Palette, materials (dark body, glass, metal, matte, emissive, glow), shapes and motion helpers shared by all scenes. |
+| `scenes/index.js` | Scene keys → scene files (each its own lazy chunk). |
+| `scenes/<Name>Scene.jsx` | One scene: a React component returning react-three-fiber content. No canvas, camera or environment — the stage provides them. |
+
+How it behaves:
+
+- **One WebGL context.** The stage renders every visible placement into a hidden
+  WebGL canvas and copies each picture into that placement's own `<canvas>`, an
+  ordinary element in the page — so the objects scroll, clip, fade and stack like any
+  other element (under the navbar, inside rounded cards, behind the hero's KPI cards).
+- **Loaded on demand.** three.js (~235 kB gzipped) is fetched the first time a
+  placement comes near the screen; each scene file is fetched when first needed. Once
+  the objects on screen are showing, the ones within a screen and a half are built
+  ahead of time, one by one, so they are there when the visitor scrolls to them.
+- **Built once per look.** Placements that show the same object (same scene, accent,
+  `compact` and box shape) share one built scene, so repeating an object on many cards
+  of a page costs one build, not one per card. They move in step.
+- **Only what is on screen is rendered**, and the loop stops when nothing is, or
+  when the tab is hidden.
+- **Paced to the device.** Large objects are drawn every frame, placements under 260px
+  every second frame, and the small ones in cards (under 140px) every fourth — at that
+  size their slow motion moves less than a pixel per frame. If the device still cannot
+  keep up, the stage draws everything half as often again, and returns to full rate
+  when it can.
+- **Reduced motion:** one static frame per object, no animation, no parallax.
+- **Fallback:** a soft glow in the accent colour while loading, without WebGL 2, and
+  if anything fails. A scene that throws takes down only its own placement. A WebGL
+  context loss keeps the last frame and resumes on restore.
+- **No network assets:** the reflections come from a studio built in code
+  (`createStudio` in `host.jsx`), baked off the critical path; there are no HDRIs,
+  models or 3D fonts to download.
+
+To add a scene: create `scenes/<Name>Scene.jsx` (copy an existing one), add its key in
+`scenes/index.js`, place it with `<Scene3D scene="key" />`. Rules for scene files are at
+the top of `kit.jsx`. A scene is framed so that a sphere of radius 1.8 fills the
+placement box; keep the object inside it, and keep the box clear of text — the object
+is drawn whole, it is not meant to be cropped by its container.
+
+Budget for a scene: under ~60k triangles (compact: ~25k) and — what a frame really
+costs — few **draw calls**: aim for about 25 (compact: about 20; the ten scenes are at
+15–23 compact, 16–38 large). Every separate mesh, sprite and instanced group is one
+draw call. Use the kit's material presets (meshes with the same preset and props share
+one material), wrap still parts in `<Merge>` (they are welded into one mesh per
+material; mark what moves with `userData={MOVING}`), use `<Instanced>` for repeats, and
+leave fine detail, glass shells and extra glows out of the `compact` variant.
+
+**Scene gallery (development only):** `npm run dev`, then open `/__scenes` — every scene
+large in both accents and compact at 220px. `?only=<key>` shows one scene full-size
+(`&accent=sand`, `&compact=1`), `?reduced=1` forces the reduced-motion pose, `?frame=0`
+hides the outline of the placement box. The route does not exist in production builds.
 
 ## Develop
 
