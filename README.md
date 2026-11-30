@@ -227,6 +227,9 @@ The build output in `dist/` is plain static files — any static host that can s
 Import the repo, build command `npm run build`, output `dist`, then add the custom domain.
 (`public/_redirects` is copied into `dist/` and provides the routing fallback.)
 
+**Current setup:** the Netlify project `serenitytech` is linked to this GitHub repo and
+builds `main` on every push, so merging to `main` publishes the site.
+
 Vercel is not set up: it does not fall back to `index.html` for a Vite build on its own,
 so deep links would 404. To use it, add a `vercel.json` at the repo root with
 `{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }` first.
